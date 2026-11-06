@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091014">
+  <title>Privacy Policy – Steps Counter</title>
+  <meta name="description" content="How Steps Counter handles Fitbit, Google Health, Apple Health, and shared leaderboard information.">
+  <link rel="canonical" href="https://llprogramming.com/privacy/steps-counter/">
+  <style>
+    :root {
+      --page-max-width: 900px;
+      --night: #091014;
+      --panel: #131b1c;
+      --sage: #85b993;
+      --parchment: #e0cfa6;
+      --text: #f7f5ef;
+      --muted: #b2b8b5;
+      --rule: rgba(224, 207, 166, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(133, 185, 147, 0.1), transparent 24rem),
+        #030607;
+    }
+
+    a { color: inherit; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 13, 16, 0.9);
+      border-bottom: 1px solid rgba(133, 185, 147, 0.16);
+      backdrop-filter: blur(16px);
+    }
+
+    .top-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px 8px;
+    }
+
+    .nav-links a {
+      padding: 7px 9px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(133, 185, 147, 0.13);
+    }
+
+    .content {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: clamp(64px, 10vw, 112px) 20px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(42px, 7vw, 72px);
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .status-card {
+      margin-top: 36px;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(19, 27, 28, 0.98), rgba(9, 16, 20, 0.98));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    .status-card h2 {
+      margin: 0;
+      color: var(--parchment);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.15;
+    }
+
+    .status-card p { margin: 16px 0 0; color: var(--muted); }
+
+    .status-card a {
+      color: var(--sage);
+      font-weight: 750;
+      text-underline-offset: 4px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--sage);
+      font-weight: 750;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .top-nav-inner { display: block; padding: 10px 14px; }
+      .brand { display: block; margin-bottom: 8px; }
+      .nav-links {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; }
+      .content { padding-inline: 14px; }
+    }
+  
+    .page-nav { display: flex; gap: 12px 20px; flex-wrap: wrap; margin: 28px 0; }
+    .page-nav a { color: var(--sage); text-underline-offset: 4px; }
+    .page-nav a[aria-current="page"] { color: var(--text); font-weight: 750; }
+    .intro { max-width: 680px; color: var(--muted); font-size: clamp(17px, 2.4vw, 21px); }
+    .status-card + .status-card { margin-top: 24px; }
+    .status-card ul, .status-card ol { padding-left: 22px; color: var(--muted); }
+    .status-card li + li { margin-top: 10px; }
+    .status-card h3 { margin: 24px 0 8px; }
+    .status-card h3 + p { margin-top: 0; }
+    .page-footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 560px) { .status-card { border-radius: 18px; padding: 22px; } }
+</style>
+</head>
+<body>
+  <header id="site-header" class="top-nav"></header>
+  <main class="content">
+    <p class="eyebrow">Steps Counter</p>
+    <h1>Privacy Policy</h1>
+    <p>Effective November 5, 2026</p>
+    <nav class="page-nav" aria-label="Steps Counter"><a href="/steps-counter/">Overview</a><a href="/privacy/steps-counter/" aria-current="page">Privacy</a><a href="/terms/steps-counter/">Terms</a></nav>
+    <section class="status-card" aria-labelledby="overview"><h2 id="overview">Who we are</h2><p>L&amp;L Programming LLC provides Steps Counter, an iPhone app for comparing daily steps with family members. This policy explains how the app handles Google Health / Fitbit data, Apple Health data, the shared leaderboard, and support requests.</p><p>For privacy questions, a copy of your shared records, corrections, or deletion requests, contact <a href="mailto:llprogramming@yahoo.com">llprogramming@yahoo.com</a>. Please identify your leaderboard member name without sending passwords or authorization tokens.</p></section>
+<section class="status-card" aria-labelledby="information"><h2 id="information">Information the app uses</h2><ul><li><strong>Steps and dates:</strong> With your permission, the app reads daily step totals from Google Health for a linked Fitbit wearable, or from Apple Health on your iPhone. It refreshes today and a recent history window of up to 23 calendar days.</li><li><strong>Member name:</strong> You choose an existing family member or enter a display name. The app uses that member record for the leaderboard.</li><li><strong>Google connection:</strong> The app receives a Google Health account identifier and OAuth access and refresh tokens to verify your connection and read authorized activity data. It does not receive your Google password.</li><li><strong>Local preferences:</strong> Your selected step source, selected member, last successful sync time, and a cached copy of leaderboard results are stored on your device.</li></ul><p>The Google permission is read-only activity and fitness access. Although that permission covers a broader activity category, this integration requests step rollups and account identity. It does not request sleep, nutrition, reproductive-health, or heart-rate permissions, and it does not write data to Google Health or Apple Health.</p></section>
+<section class="status-card" aria-labelledby="purpose"><h2 id="purpose">How information is used</h2><p>Step totals and dates are used to display and rank daily activity in the family competition. Your member selection connects updates to the existing shared history. Google connection information is used to maintain the authorized connection and refresh access when needed.</p><p>Google step queries use the Google-and-Fitbit wearable source group, excluding phone estimates and manually entered activity. Apple Health totals are obtained from the HealthKit step-count query on the participating iPhone. Different device sync times can produce temporary differences.</p><p>Health and fitness information is not sold, used for targeted advertising, or used to train general-purpose artificial intelligence or machine-learning models.</p></section>
+<section class="status-card" aria-labelledby="sharing"><h2 id="sharing">Shared leaderboard and service providers</h2><p>The app uploads the selected member name, dates, and daily step totals to Google Firebase Realtime Database. These records are displayed to other people using the configured leaderboard, including the family participants. Choose a display name and share only activity information you are comfortable making available to that group.</p><p>Google authorization controls the app's access to your Google Health data separately from leaderboard storage. Selecting a member chooses a shared record; it does not create a separate password-protected member account.</p><p>Google Health, Google Firebase, and Apple process information to provide their respective services. Google OAuth tokens and the Google Health account identifier are stored on your device rather than uploaded as leaderboard fields. The app uses Google's and Apple's network services, which may also process ordinary connection and service logs, such as IP addresses, under their policies.</p><p>See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>, and <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Providers may process data outside your country.</p></section>
+<section class="status-card" aria-labelledby="analytics"><h2 id="analytics">App services and diagnostics</h2><p>The app includes Firebase services and the Firebase Analytics SDK without advertising-identifier support. Depending on SDK and service configuration, Firebase may process app-instance or device information, app usage events, and diagnostics to operate and measure those services. The step-sync code does not intentionally send step totals or Google credentials as Analytics events.</p><p>The app does not display ads. HealthKit and Google Health information is not used for advertising or marketing.</p></section>
+<section class="status-card" aria-labelledby="security"><h2 id="security">Storage and security</h2><p>Google OAuth tokens and the Google Health account identifier are stored in the iOS Keychain on the phone. The account identifier is also used locally to remember the member linked to that account. Google credentials are not stored in the shared leaderboard.</p><p>Leaderboard data is stored in Firebase and cached on participant devices for display when offline. Requests use HTTPS. These measures reduce risk, but no method of storage or transmission guarantees absolute security. Device and service backup behavior depends on their configuration.</p></section>
+<section class="status-card" aria-labelledby="choices"><h2 id="choices">Permissions, stopping sync, and deletion</h2><p>You can revoke Steps Counter's Google access through your <a href="https://myaccount.google.com/connections">Google Account's third-party connections</a>. You can change Apple Health step-reading permission in Apple's Health or device privacy settings. Revoking permission stops future authorized reads; it does not automatically delete daily totals already uploaded to the leaderboard.</p><p>Shared history is retained until removed by the app operator. To request access, correction, or deletion of the shared records associated with your member name, email <a href="mailto:llprogramming@yahoo.com">llprogramming@yahoo.com</a>. We may need to verify that the request concerns your records. The app does not currently include an in-app delete-history control.</p><p>Other participants may have cached or copied previously shared totals. Removing server records does not guarantee immediate removal of every cached copy. Removing the app may clear local app data, but iOS Keychain credentials and device backups can persist separately; revoke Google access as well when ending participation. Disabling access does not delete the original records held by Google Health or Apple Health.</p></section>
+<section class="status-card" aria-labelledby="limited-use"><h2 id="limited-use">Google API Limited Use</h2><p>Steps Counter's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements. Google Health information is used to provide the step-comparison features described here and shared only as needed for those features and applicable service operations, or where required by law.</p></section>
+<section class="status-card" aria-labelledby="support"><h2 id="support">Support, children, and policy updates</h2><p>If you contact us, we use your email address, message, and attachments to answer your request and troubleshoot issues. Please avoid sending unnecessary health information. Support correspondence is kept for as long as reasonably needed to handle the request, unless longer retention is legally required.</p><p>Steps Counter is intended for a small family group and is not directed to children under 13. If you believe a child's information has been collected inappropriately, contact <a href="mailto:llprogramming@yahoo.com">llprogramming@yahoo.com</a> so we can investigate and address the records concerned.</p><p>Depending on your location, you may have rights relating to access, correction, deletion, portability, or withdrawal of consent. Contact us regarding information we control and use Google's or Apple's account controls for records held by those services.</p><p>We may update this policy when the app or its data practices change. The current version is published here with its effective date; we will provide additional notice or seek consent where required.</p></section>
+    <footer class="page-footer">© 2026 L&amp;L Programming LLC · <a href="/steps-counter/">Steps Counter</a> · <a href="/privacy/steps-counter/">Privacy Policy</a> · <a href="/terms/steps-counter/">Terms of Use</a></footer>
+  </main>
+  <script src="/header.js?v=7"></script>
+</body>
+</html>
