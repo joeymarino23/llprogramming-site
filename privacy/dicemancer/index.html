@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>Privacy Policy – Dicemancer</title>
+  <meta name="description" content="How Dicemancer handles local saves, advertising, Game Center, purchases, and your privacy choices.">
+  <link rel="canonical" href="https://llprogramming.com/privacy/dicemancer/">
+
+  <style>
+    :root {
+      --page-max-width: 900px;
+      --gold: #efc078;
+      --parchment: #fff0d5;
+      --text: #fff0d5;
+      --muted: #d1bfa8;
+      --rule: rgba(239, 192, 120, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(239, 192, 120, 0.1), transparent 24rem),
+        #100d0b;
+    }
+
+    a { color: inherit; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16, 13, 11, 0.9);
+      border-bottom: 1px solid rgba(239, 192, 120, 0.16);
+      backdrop-filter: blur(16px);
+    }
+
+    .top-nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px 8px;
+    }
+
+    .nav-links a {
+      padding: 7px 9px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(239, 192, 120, 0.13);
+    }
+
+    .content {
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: clamp(64px, 10vw, 112px) 20px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 0;
+      font-size: clamp(42px, 7vw, 72px);
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .status-card {
+      margin-top: 36px;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(28, 21, 16, 0.98), rgba(16, 13, 11, 0.98));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+    }
+
+    .status-card h2 {
+      margin: 0;
+      color: var(--parchment);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.15;
+    }
+
+    .status-card p { margin: 16px 0 0; color: var(--muted); }
+
+    .status-card a {
+      color: var(--gold);
+      font-weight: 750;
+      text-underline-offset: 4px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--gold);
+      font-weight: 750;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .top-nav-inner { display: block; padding: 10px 14px; }
+      .brand { display: block; margin-bottom: 8px; }
+      .nav-links {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; }
+      .content { padding-inline: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="site-header" class="top-nav"></header>
+
+  <main class="content">
+    <p class="eyebrow">Dicemancer</p>
+    <h1>Privacy Policy</h1>
+    <p>Last updated <time datetime="2026-12-08">December 8, 2026</time></p>
+
+    <section class="status-card" aria-labelledby="local-data">
+      <h2 id="local-data">Game saves and preferences</h2>
+      <p>L&amp;L Programming LLC provides Dicemancer. The game stores your runs, settings, records, and unlocks on your device and does not require a separate Dicemancer account.</p>
+      <p>Deleting the app and its data removes the local save from that installation. Device backups and records held by Apple are managed separately through your Apple Account and device settings.</p>
+    </section>
+
+    <section class="status-card" aria-labelledby="purchases">
+      <h2 id="purchases">Purchases and Game Center</h2>
+      <p>Apple processes purchases of Full Game Unlock. Dicemancer uses StoreKit transaction information to verify and restore the purchase and determine whether to unlock content and remove ads. Dicemancer does not receive your payment card details.</p>
+      <p>If you connect to Game Center, Dicemancer uses your Game Center player ID to associate eligible scores and achievements with your account. The app sends those scores and achievements to Apple. Game Center may show your nickname, ranking, scores, and achievements according to your Apple Account settings. You can manage Game Center from your device settings. Learn more in <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>.</p>
+    </section>
+
+    <section class="status-card" aria-labelledby="advertising">
+      <h2 id="advertising">Advertising and privacy choices</h2>
+      <p>Advertising and advertising consent prompts are disabled in the current release configuration.</p>
+      <p>In builds with advertising enabled, the free version may show a Google AdMob ad as you leave a defeat summary. Full Game Unlock disables ads and advertising consent prompts. Google Mobile Ads may process IP addresses and approximate location, device identifiers, crash and performance data, ad views, and interactions for advertising, measurement, and analytics.</p>
+      <p>In those builds, Google’s User Messaging Platform manages consent and presents privacy choices where required. It may process approximate location, performance data, and app interactions to provide those controls. If you allow tracking through Apple and your regional choices permit it, Google may use your device’s advertising identifier to select and measure ads. If you decline tracking, you can still play and may receive non-personalized or limited ads.</p>
+      <p>Review tracking permissions in iOS Settings. When available, use <strong>Settings → Privacy Options</strong> in Dicemancer to review or change regional ad choices. Learn more in <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">Google’s explanation of how it uses data from apps</a>.</p>
+    </section>
+
+    <section class="status-card" aria-labelledby="privacy-contact">
+      <h2 id="privacy-contact">Support and privacy requests</h2>
+      <p>If you email us, we receive the address, message, and any attachments you send. We use that information to respond, investigate issues, and handle privacy requests. Contact us with questions or requests about information we hold. You can reach L&amp;L Programming LLC at <a href="mailto:llprogramming@yahoo.com?subject=Dicemancer%20Privacy">llprogramming@yahoo.com</a>.</p>
+    </section>
+
+    <a class="back-link" href="/dicemancer/">Back to Dicemancer</a>
+  </main>
+
+  <script src="/header.js?v=8"></script>
+</body>
+</html>

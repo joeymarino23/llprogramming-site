@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>Dicemancer – Dice, Gear, and Dungeon Runs</title>
+  <meta name="description" content="Read enemy intent, assign dice to your equipment, and build your way through a turn-based dungeon roguelike for iPhone.">
+  <link rel="canonical" href="https://llprogramming.com/dicemancer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dicemancer – Dice, Gear, and Dungeon Runs">
+  <meta property="og:description" content="Read the enemy's next move and put every die to work in a turn-based dungeon roguelike for iPhone.">
+  <meta property="og:url" content="https://llprogramming.com/dicemancer/">
+  <meta property="og:image" content="https://llprogramming.com/assets/dicemancer/app-icon.jpg">
+  <meta property="og:image:alt" content="Dicemancer app icon">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100d0b;
+      --surface: #1c1510;
+      --paper: #fff0d5;
+      --muted: #d1bfa8;
+      --gold: #efc078;
+      --line: #514030;
+      --page-width: 1120px;
+      --gutter: clamp(18px, 5vw, 48px);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--paper);
+      background: var(--ink);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; line-height: 1.07; }
+    h2 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -.035em; text-wrap: balance; }
+    h3 { font-size: clamp(23px, 3vw, 29px); }
+    p { margin: 14px 0 0; color: var(--muted); }
+
+    .container {
+      width: min(100%, calc(var(--page-width) + var(--gutter) * 2));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 13, 11, .92);
+      backdrop-filter: blur(16px);
+    }
+    .top-nav-inner {
+      max-width: calc(var(--page-width) + var(--gutter) * 2);
+      min-height: 68px;
+      margin-inline: auto;
+      padding: 10px var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 20px;
+    }
+    .brand { font-size: 13px; font-weight: 900; letter-spacing: .13em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+    .brand, .nav-links a { text-decoration: none; }
+    .nav-links a { padding: 6px 8px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--paper); background: #37271a; }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, #100d0b 10%, rgba(16, 13, 11, .87) 49%, rgba(27, 16, 9, .52)),
+        url("/assets/dicemancer/goblin-caves.webp") right 44% / cover;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .76fr);
+      align-items: center;
+      gap: clamp(32px, 7vw, 90px);
+      padding-block: clamp(44px, 7vw, 88px);
+    }
+    .app-icon { width: clamp(60px, 8vw, 86px); border-radius: 22%; box-shadow: 0 10px 26px #0008; }
+    .hero h1 { margin-top: 18px; font-size: clamp(45px, 8vw, 102px); letter-spacing: -.055em; }
+    .hero .headline {
+      max-width: 24ch;
+      color: var(--paper);
+      font: 600 clamp(25px, 3.2vw, 42px) / 1.14 Georgia, serif;
+      text-wrap: balance;
+    }
+    .hero .intro { max-width: 42ch; font-size: clamp(16px, 2vw, 19px); }
+    .button {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 12px 21px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1a1109;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .button:hover { background: #ffe0a6; }
+    .screenshot {
+      width: min(100%, 276px);
+      margin-inline: auto;
+      border: 1px solid #6c5037;
+      border-radius: 23px;
+      box-shadow: 0 22px 48px #0009;
+    }
+
+    .gameplay {
+      scroll-margin-top: 136px;
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(32px, 8vw, 108px);
+      padding-block: clamp(56px, 9vw, 112px);
+    }
+    .gameplay-copy { grid-column: 2; grid-row: 1; }
+    .gameplay .screenshot { grid-column: 1; grid-row: 1; }
+    .gameplay ol { margin: 27px 0 0; padding-left: 1.4em; }
+    .gameplay li { padding-left: .4em; }
+    .gameplay li + li { margin-top: 24px; }
+    .gameplay li::marker { color: var(--gold); font-weight: 800; }
+    .gameplay li p { margin-top: 5px; }
+
+    .unlock {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .68fr);
+      align-items: center;
+      gap: clamp(28px, 6vw, 76px);
+      padding: clamp(24px, 6vw, 68px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: radial-gradient(ellipse at 80% 0%, #3c2615, transparent 65%), var(--surface);
+    }
+    .unlock .screenshot { max-width: 210px; }
+    .unlock p { max-width: 54ch; }
+    .support { scroll-margin-top: 136px; padding-block: clamp(48px, 7vw, 80px); }
+    .support-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; }
+    .support-links a { color: var(--gold); font-weight: 700; }
+    footer { padding-block: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 720px) {
+      .nav-links a { padding-inline: 6px; font-size: 13px; }
+      .hero-inner, .gameplay, .unlock { grid-template-columns: minmax(0, 1fr); }
+      .hero {
+        background:
+          linear-gradient(180deg, rgba(16, 13, 11, .96), rgba(16, 13, 11, .62)),
+          url("/assets/dicemancer/goblin-caves.webp") center 40% / cover;
+      }
+      .gameplay-copy, .gameplay .screenshot { grid-column: auto; grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" class="top-nav"></header>
+
+  <main>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="container hero-inner">
+        <div>
+          <img class="app-icon" src="/assets/dicemancer/app-icon.jpg" width="512" height="512" alt="">
+          <h1 id="game-title">Dicemancer</h1>
+          <p class="headline">Roll your dice. Read the enemy. Make every roll count.</p>
+          <p class="intro">A turn-based dungeon roguelike for iPhone. See what your enemy is about to do, then assign dice to your equipment to attack, block, or heal.</p>
+          <a class="button" href="#gameplay">See how it plays</a>
+        </div>
+        <img class="screenshot" src="/assets/dicemancer/screenshots/combat.webp" width="804" height="1748" fetchpriority="high" decoding="async" alt="A Goblin Warrior prepares an attack while the player chooses how to spend three dice on weapons, a shield, or a healing ring.">
+      </div>
+    </section>
+
+    <section class="container gameplay" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="gameplay-copy">
+        <h2 id="gameplay-title">Every roll gives you a choice</h2>
+        <ol>
+          <li>
+            <h3>Pick your class</h3>
+            <p>Start a run as the Warrior, Mage, or Rogue. Each comes with different gear and a different set of options on your first turn.</p>
+          </li>
+          <li>
+            <h3>Put your dice to work</h3>
+            <p>Save a high roll for your Great Axe or use a one or two to activate a Healing Ring. Find new equipment and special dice to change which rolls you want.</p>
+          </li>
+          <li>
+            <h3>Choose your route</h3>
+            <p>Head straight for the boss or backtrack to look for gear, spend gold, and recover before the next fight.</p>
+          </li>
+        </ol>
+      </div>
+      <img class="screenshot" src="/assets/dicemancer/screenshots/class-selection.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The New Run screen lists the Warrior, Mage, and Rogue with their starting equipment.">
+    </section>
+
+    <div class="container">
+      <section class="unlock" aria-labelledby="unlock-title">
+        <div>
+          <h2 id="unlock-title">From Goblin Caves to the Ancient Dragon</h2>
+          <p>Play and replay Goblin Caves for free. The one-time Full Game Unlock opens all seven floors and includes ad-free play.</p>
+          <p>Clear Classic to start unlocking five Ascension difficulties, or take on Daily Dungeon, Endless, Boss Rush, and three standalone challenges. Save and resume runs offline, and connect to Game Center to compare eligible scores.</p>
+        </div>
+        <img class="screenshot" src="/assets/dicemancer/screenshots/title.webp" width="804" height="1748" loading="lazy" decoding="async" alt="The Dicemancer title screen with options for New Run, Daily Dungeon, Records, Codex, and Settings.">
+      </section>
+
+      <section class="support" id="support" aria-labelledby="support-title">
+        <h2 id="support-title">Dicemancer support</h2>
+        <p>For help with the game or your purchase, contact L&amp;L Programming.</p>
+        <div class="support-links">
+          <a href="mailto:llprogramming@yahoo.com?subject=Dicemancer%20Support">Email support</a>
+          <a href="/privacy/dicemancer/">Privacy policy</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container">© 2026 L&amp;L Programming LLC</div></footer>
+  <script src="/header.js?v=8"></script>
+</body>
+</html>

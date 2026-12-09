@@ -11,6 +11,7 @@
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/#work", label: "Work" },
+    { href: "/dicemancer/", label: "Dicemancer" },
     { href: "/#capabilities", label: "Capabilities" },
     { href: "/#contact", label: "Support" },
   ];
