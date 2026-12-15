@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0916">
+  <title>Rise of the Archmage – Coming Soon</title>
+  <meta name="description" content="Discover an offline action roguelite for iPhone and iPad. Fuse spells, dodge dungeon bosses, and rebuild your arsenal between runs.">
+  <link rel="canonical" href="https://llprogramming.com/riseofthearchmage/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rise of the Archmage – Coming Soon">
+  <meta property="og:description" content="Discover an offline action roguelite for iPhone and iPad. Fuse spells, dodge dungeon bosses, and rebuild your arsenal between runs.">
+  <meta property="og:url" content="https://llprogramming.com/riseofthearchmage/">
+  <meta property="og:image" content="https://llprogramming.com/assets/home/archmage.webp">
+  <meta property="og:image:alt" content="Rise of the Archmage app icon">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0d0916;
+      --surface: #191127;
+      --paper: #fff5e3;
+      --muted: #d3c7e4;
+      --gold: #efc078;
+      --line: #463554;
+      --page-width: 1120px;
+      --gutter: clamp(18px, 5vw, 48px);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--paper);
+      background: var(--ink);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    h1, h2, h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; line-height: 1.07; }
+    h2 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -.035em; text-wrap: balance; }
+    h3 { font-size: clamp(23px, 3vw, 29px); }
+    p { margin: 14px 0 0; color: var(--muted); }
+
+    .container {
+      width: min(100%, calc(var(--page-width) + var(--gutter) * 2));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 9, 22, .92);
+      backdrop-filter: blur(16px);
+    }
+    .top-nav-inner {
+      max-width: calc(var(--page-width) + var(--gutter) * 2);
+      min-height: 68px;
+      margin-inline: auto;
+      padding: 10px var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 20px;
+    }
+    .brand { font-size: 13px; font-weight: 900; letter-spacing: .13em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+    .brand, .nav-links a { text-decoration: none; }
+    .nav-links a { padding: 6px 8px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--paper); background: #342145; }
+
+
+    .hero { background: radial-gradient(ellipse at 75% 35%, #371557, transparent 60%); border-bottom: 1px solid var(--line); }
+    .hero-inner, .encounter { display: grid; align-items: center; gap: clamp(24px, 5vw, 76px); }
+    .hero-inner { padding-block: clamp(40px, 6vw, 84px); }
+    .portrait { width: min(100%, 440px); justify-self: center; mask-image: radial-gradient(ellipse, black 44%, transparent 71%); }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: clamp(43px, 9vw, 104px); letter-spacing: -.05em; line-height: .98; }
+    h1 span { display: block; color: var(--gold); font-size: .64em; font-weight: 400; }
+    .intro { max-width: 46ch; font-size: clamp(17px, 2vw, 20px); margin-top: 22px; }
+    .button { display: inline-block; margin-top: 26px; padding: 12px 22px; border-radius: 10px; background: var(--gold); color: var(--ink); font-weight: 750; text-decoration: none; }
+    .button:hover { background: var(--paper); }
+    #gameplay { scroll-margin-top: 104px; padding-block: clamp(44px, 7vw, 88px); }
+    .encounter { margin-top: 42px; }
+    .encounter + .encounter { border-top: 1px solid var(--line); padding-top: 42px; }
+    .encounter img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+    .encounter a { cursor: zoom-in; }
+    .encounter a:hover img { border-color: var(--gold); }
+    .sanctuary { padding: clamp(24px, 5vw, 62px); background: linear-gradient(125deg, #2e1842, var(--surface)); border: 1px solid var(--line); border-radius: 22px; }
+    .sanctuary p { max-width: 68ch; }
+    footer { padding-block: 38px; font-size: 14px; color: var(--muted); }
+    footer .container { display: flex; gap: 14px 26px; flex-wrap: wrap; }
+    footer a { color: var(--gold); }
+    @media (min-width: 760px) {
+      .hero-inner { grid-template-columns: 1.2fr 1fr; }
+      .encounter { grid-template-columns: 1fr 1.6fr; }
+      .encounter:nth-of-type(even) { grid-template-columns: 1.6fr 1fr; }
+      .encounter:nth-of-type(even) a { order: -1; }
+    }
+    @media (max-width: 759px) {
+      .portrait { width: min(80%, 300px); }
+      .nav-links a { padding-inline: 6px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" class="top-nav"></header>
+  <main>
+    <section class="hero" aria-labelledby="game-title">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Coming soon to iPhone &amp; iPad</p>
+          <h1 id="game-title"><span>Rise of the</span> Archmage</h1>
+          <p class="intro">Your spells fire on their own. Where you stand, who they hit, and what they become are up to you.</p>
+          <p>Offline action roguelite · Single player</p>
+          <a class="button" href="#gameplay">Explore the dungeons <span aria-hidden="true">↓</span></a>
+        </div>
+        <img class="portrait" src="/assets/home/archmage.webp" alt="A hooded mage with glowing violet eyes" width="1024" height="1024">
+      </div>
+    </section>
+
+    <section class="container" id="gameplay" aria-labelledby="gameplay-title">
+      <p class="eyebrow">Gameplay preview</p>
+      <h2 id="gameplay-title">Inside the dungeons</h2>
+
+      <article class="encounter">
+        <div>
+          <p class="eyebrow">Storm Heights</p>
+          <h3>Find a safe path</h3>
+          <p>Drag to weave between danger zones and dash clear of the Storm Caller. Set one spell to target the nearest enemy while another hunts for the largest group.</p>
+        </div>
+        <a href="/assets/riseofthearchmage/screenshots/storm-heights.webp" aria-label="View full-size Storm Heights screenshot">
+          <img src="/assets/riseofthearchmage/screenshots/storm-heights.webp" alt="A mage dodges overlapping circles of wind and water in Storm Heights" width="1600" height="736" loading="lazy">
+        </a>
+      </article>
+
+      <article class="encounter">
+        <div>
+          <p class="eyebrow">Crystal Grotto</p>
+          <h3>Read the warning</h3>
+          <p>Watch the Prism Nautilus trace its next attack across the floor. Slip between the beams and beat the boss to reach the Laboratory, where you can spend catalysts to evolve or fuse spells.</p>
+        </div>
+        <a href="/assets/riseofthearchmage/screenshots/crystal-grotto.webp" aria-label="View full-size Crystal Grotto screenshot">
+          <img src="/assets/riseofthearchmage/screenshots/crystal-grotto.webp" alt="Red beams from the Prism Nautilus cross the floor of Crystal Grotto" width="1600" height="736" loading="lazy">
+        </a>
+      </article>
+
+      <article class="encounter">
+        <div>
+          <p class="eyebrow">Boss Rush</p>
+          <h3>Face five bosses in a row</h3>
+          <p>Take your favorite spells straight into Boss Rush. Each fight has a bonus challenge. Can you take down the Blight Devourer with at least 75% of your health left?</p>
+        </div>
+        <a href="/assets/riseofthearchmage/screenshots/boss-rush.webp" aria-label="View full-size Boss Rush screenshot">
+          <img src="/assets/riseofthearchmage/screenshots/boss-rush.webp" alt="The Blight Devourer fires a projectile at the mage in Boss Rush" width="1600" height="736" loading="lazy">
+        </a>
+      </article>
+    </section>
+
+    <div class="container">
+      <section class="sanctuary" aria-labelledby="sanctuary-title">
+        <p class="eyebrow">Between runs</p>
+        <h2 id="sanctuary-title">Back to the Sanctuary</h2>
+        <p>Even when a run ends in defeat, you keep your discoveries and spell mastery. Pick a fusion in the Laboratory and track its missing ingredients. The Portal will point you toward the places to find them on your next run.</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <span>© 2026 L&amp;L Programming LLC</span>
+      <a href="/#work">More games</a>
+      <a href="mailto:llprogramming@yahoo.com">Support</a>
+      <a href="/privacy/riseofthearchmage/">Privacy policy</a>
+    </div>
+  </footer>
+  <script src="/header.js?v=9"></script>
+</body>
+</html>
