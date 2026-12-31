@@ -2,98 +2,79 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#080f1b">
   <title>Privacy Policy – War of the Heavens</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script defer src="/header.js?v=9"></script>
   <style>
     :root {
-      --page-max-width: 900px;
-      --rule: #e5e7eb;
+      --page-max-width: 1180px;
+      --deep: #040912;
+      --bone: #f3eee3;
+      --steel: #b4c2d2;
+      --gold: #edc77e;
+      --rule: rgba(224,173,79,.22);
+      --title: var(--bone);
+      --accent: var(--gold);
+      --link: #86c9ff;
+      --copy: #d0dae6;
+      --date: var(--steel);
+      --sky: radial-gradient(ellipse at 88% 6rem, rgba(99,161,209,.15), transparent 38rem),
+             radial-gradient(circle at 12% 4rem, rgba(169,108,49,.1), transparent 28rem);
+      color-scheme: dark;
     }
-
     * { box-sizing: border-box; }
-
+    html { scroll-padding-top: 6rem; }
     body {
-      font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       margin: 0;
-      line-height: 1.6;
-      color: #222;
-      background: #ffffff;
+      background: var(--sky), var(--deep);
+      color: var(--copy);
+      font: 1.0625rem/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-
-    a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Top Nav */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .top-nav-inner {
-      max-width: var(--page-max-width);
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      font-size: 14px;
-      color: #0f172a;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      color: #334155;
-      padding: 8px 10px;
-      border-radius: 10px;
-    }
-
-    .nav-links a:hover {
-      background: #f1f5f9;
-      text-decoration: none;
-    }
-
-    /* Content */
+    .top-nav { position: sticky; top: 0; z-index: 50; background: rgba(8,15,27,.9); border-bottom: 1px solid rgba(224,173,79,.15); backdrop-filter: blur(16px); }
+    .top-nav-inner { max-width: var(--page-max-width); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { flex: 0 0 auto; color: var(--bone); font-size: 14px; font-weight: 900; letter-spacing: .04em; white-space: nowrap; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; }
+    .nav-links a { padding: 7px 9px; border-radius: 9px; color: var(--steel); font-size: 13px; text-decoration: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--bone); background: rgba(224,173,79,.11); }
+    .brand { text-decoration: none; }
+    .top-nav { min-height: 62px; }
+    a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
     .content {
-      max-width: var(--page-max-width);
+      max-width: 47rem;
       margin: 0 auto;
-      padding: 40px 20px;
+      padding: clamp(2.75rem, 7vw, 5.5rem) 1.25rem 4rem;
+      overflow-wrap: anywhere;
     }
-
-    h1, h2, h3 {
-      margin-top: 1.5em;
+    h1, h2 { color: var(--title); text-wrap: balance; }
+    h1 { margin: 0; font-size: clamp(2.35rem, 7vw, 4rem); line-height: 1.06; font-weight: 900; letter-spacing: -.045em; }
+    .game { display: block; margin-bottom: 1rem; color: var(--title); font-size: .8125rem; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; }
+    .policy-title { display: block; color: var(--accent); }
+    .policy-title::first-letter { text-transform: uppercase; }
+    h1 + p { margin: .875rem 0 2rem; font-size: .9375rem; color: var(--date); }
+    h2 { margin: 2.25rem 0 .875rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.22; letter-spacing: -.025em; }
+    p, ul { margin: 0 0 1rem; }
+    strong { color: var(--title); }
+    ul { padding-left: 1.35em; }
+    li { padding-left: .25em; margin-bottom: .75rem; }
+    li::marker { color: var(--accent); }
+    .content a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+    .content a:hover { color: var(--title); }
+    .content > p:last-child { margin: 2.25rem 0 0; border-top: 1px solid var(--rule); padding-top: 1.5rem; font-weight: 700; }
+    @media (max-width: 600px) {
+      .top-nav { position: static; }
+      .top-nav-inner { display: block; padding: 12px 16px 6px; }
+      .brand { display: block; white-space: normal; }
+      .nav-links { justify-content: flex-start; margin-left: -6px; gap: 0 3px; }
+      .nav-links a { padding: 10px 6px; }
     }
-    ul {
-      margin-left: 1.25em;
+    @media print {
+      :root { color-scheme: light; --accent: #111; --copy: #222; --title: #111; --link: #222; --date: #444; --rule: #aaa; }
+      body { background: white; font-size: 11pt; }
+      .top-nav { display: none; }
+      .content { max-width: none; padding: 0; }
+      h2 { break-after: avoid; }
     }
-    ul ul {
-      margin-top: 0.5em;
-    }
-
-    @media (max-width: 560px) {
-      .top-nav-inner { padding: 10px 14px; }
-      .content { padding: 30px 14px; }
-    }
-    .content a { text-decoration: underline; overflow-wrap: anywhere; }
-    .content a:focus-visible { outline: 2px solid currentColor; }
   </style>
 </head>
 <body>
@@ -101,7 +82,7 @@
 <header id="site-header" class="top-nav"></header>
 
 <main class="content">
-<h1>War of the Heavens privacy policy</h1>
+<h1><span class="game">War of the Heavens</span> <span class="policy-title">privacy policy</span></h1>
 <p>Effective December 31, 2026</p>
 <p>L&amp;L Programming LLC provides War of the Heavens. You can play without registering with us. This policy explains what the game saves on your device, what Apple and Google receive and how you can manage your information.</p>
 
